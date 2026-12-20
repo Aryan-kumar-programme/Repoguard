@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RepoGuard is a free, open-source GitHub repository health dashboard for maintainers.">
+  <meta name="theme-color" content="#10131c">
+  <title>RepoGuard — Open-source repository health</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RepoGuard home"><span class="brand-mark">R</span> RepoGuard</a>
+    <span class="top-note">Open-source maintainer toolkit</span>
+    <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">REPOSITORY HEALTH, AT A GLANCE</p>
+      <h1>Keep your open-source project <span>healthy.</span></h1>
+      <p class="intro">A lightweight dashboard that turns public GitHub activity into actionable maintenance signals. No account or token required for public repositories.</p>
+      <form id="repo-form" class="search-form">
+        <label class="sr-only" for="repo-input">GitHub repository URL or owner/repository</label>
+        <input id="repo-input" name="repository" placeholder="e.g. facebook/react or https://github.com/owner/repo" autocomplete="url" required>
+        <button id="analyze-button" type="submit">Analyze repository <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="hint">Public repositories only · Uses GitHub's public REST API · No data is stored</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="results hidden" aria-label="Repository analysis">
+      <div class="repo-heading">
+        <div><p class="eyebrow">ANALYSIS</p><h2 id="repo-name">Repository</h2><p id="repo-description" class="muted"></p></div>
+        <a id="repo-link" class="outline-link" href="#" target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+      </div>
+      <div class="metric-grid">
+        <article class="metric"><span>Stars</span><strong id="stars">—</strong><small>Community interest</small></article>
+        <article class="metric"><span>Forks</span><strong id="forks">—</strong><small>Potential collaborators</small></article>
+        <article class="metric"><span>Open issues</span><strong id="issues">—</strong><small>Includes issue backlog</small></article>
+        <article class="metric"><span>Open pull requests</span><strong id="pulls">—</strong><small>Review workload</small></article>
+      </div>
+      <div class="panel-grid">
+        <article class="panel">
+          <div class="panel-title"><h3>Maintenance signals</h3><span class="tag">Heuristics</span></div>
+          <ul id="signals" class="signal-list"></ul>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h3>Recent activity</h3><span class="tag">Latest commits</span></div>
+          <ul id="activity" class="activity-list"></ul>
+        </article>
+      </div>
+      <article class="panel backlog">
+        <div class="panel-title"><h3>Oldest open issues</h3><span class="tag">Up to 8 shown</span></div>
+        <div id="issue-list" class="issue-list"></div>
+      </article>
+      <p class="disclaimer">RepoGuard provides informational signals, not a security audit or a definitive quality score. Public API limits and incomplete GitHub metadata may affect results.</p>
+    </section>
+
+    <section class="how">
+      <p class="eyebrow">BUILT FOR MAINTAINERS</p>
+      <h2>Less guesswork. Better maintenance.</h2>
+      <div class="feature-grid">
+        <article><span class="feature-icon">◎</span><h3>Spot backlog pressure</h3><p>See open issues and identify older reports that may need triage.</p></article>
+        <article><span class="feature-icon">↗</span><h3>Understand activity</h3><p>Review recent public commits alongside repository adoption signals.</p></article>
+        <article><span class="feature-icon">⌁</span><h3>Act without setup</h3><p>Analyze a public repository directly in your browser, without creating an account.</p></article>
+      </div>
+    </section>
+    <footer>Made for the open-source community · <a href="https://github.com/" target="_blank" rel="noreferrer">Contribute on GitHub</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
